@@ -4,7 +4,9 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            TemperaturData tempData = new TemperaturData();
+            tempData.totalTemp();
+            Console.WriteLine($"Total temperatur: {tempData.totalTemp()}");
         }
     }
 }
