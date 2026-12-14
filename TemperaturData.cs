@@ -18,7 +18,7 @@ namespace GIK299_L2_Labbgrupp17
             Random rand = new Random();
             for (int i = 0; i < temp.Length; i++)
             {
-                temp[i] = rand.Next(14, 30);
+                temp[i] = rand.Next(14, 31);
             }
         }
         //getTempInfo skriver ut alla temperaturer i arrayen med en loop.
@@ -38,6 +38,12 @@ namespace GIK299_L2_Labbgrupp17
                 total += temp[info];
             }
             return total;
+        }
+        public double medelTemp()
+        {
+            double total = totalTemp();
+            double medel = total / temp.Length;
+            return medel;
         }
     }
 }
