@@ -7,6 +7,9 @@
             TemperaturData tempData = new TemperaturData();
             tempData.totalTemp();
             Console.WriteLine($"Total temperatur: {tempData.totalTemp()}");
+            tempData.datumTemp();
+            Console.ReadKey();
+
         }
     }
 }
