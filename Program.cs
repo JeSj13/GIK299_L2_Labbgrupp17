@@ -10,6 +10,10 @@
             tempData.datumTemp();
             Console.ReadKey();
 
+            int minTemp = tempData.minTemp();
+            tempData.getTempInfo();
+            Console.WriteLine($"Minsta temperatur: {minTemp}");
+            Console.ReadLine();
         }
     }
 }

@@ -16,11 +16,12 @@ namespace GIK299_L2_Labbgrupp17
     private void randTempInfo()
         {
             Random rand = new Random();
-            for (int i = 0; i < temp.Length; i++)
+            for (int info = 0; info < temp.Length; info++)
             {
-                temp[i] = rand.Next(14, 31);
+                temp[info] = rand.Next(14, 31);
             }
         }
+
         //getTempInfo skriver ut alla temperaturer i arrayen med en loop.
         public void getTempInfo()
         {
@@ -29,6 +30,7 @@ namespace GIK299_L2_Labbgrupp17
                 Console.WriteLine($"Maj {info + 1}: {temp[info]}°C");
             }
         }
+
         //Drar ihop alla temperaturer i arrayen och returnerar summan.
         public int totalTemp()
         {
@@ -75,8 +77,32 @@ namespace GIK299_L2_Labbgrupp17
             }
         }
 
-        public int typvärdeTemp
+        public int typvardeTemp
         {
+        }
+        public int minTemp()
+        {
+            int min = int.MaxValue;
+            
+            foreach (int value in temp)
+            {
+                if (value < min)
+                    min = value;
+            }
+            return min;
+
+        }
+
+        public int maxTemp()
+        {
+            int max = int.MinValue;
+            
+            foreach (int value in temp)
+            {
+                if (value < max)
+                    max = value;
+            }
+            return max;
 
         }
     }
