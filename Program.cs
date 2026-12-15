@@ -5,8 +5,10 @@
         static void Main(string[] args)
         {
             TemperaturData tempData = new TemperaturData();
-            tempData.minTemp();
-            Console.WriteLine($"Total temperatur: {tempData.minTemp()}");
+            int minTemp = tempData.minTemp();
+            tempData.getTempInfo();
+            Console.WriteLine($"Minsta temperatur: {minTemp}");
+            Console.ReadLine();
         }
     }
 }
