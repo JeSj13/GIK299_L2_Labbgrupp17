@@ -16,9 +16,9 @@ namespace GIK299_L2_Labbgrupp17
     private void randTempInfo()
         {
             Random rand = new Random();
-            for (int i = 0; i < temp.Length; i++)
+            for (int info = 0; info < temp.Length; info++)
             {
-                temp[i] = rand.Next(14, 31);
+                temp[info] = rand.Next(14, 31);
             }
         }
         //getTempInfo skriver ut alla temperaturer i arrayen med en loop.
@@ -44,6 +44,16 @@ namespace GIK299_L2_Labbgrupp17
             double total = totalTemp();
             double medel = total / temp.Length;
             return medel;
+        }
+        public int minTemp()
+        {
+            Array.Sort(temp);
+            foreach (int min in temp)
+            {
+                Console.WriteLine(min);
+            }
+
+            
         }
     }
 }

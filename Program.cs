@@ -5,8 +5,8 @@
         static void Main(string[] args)
         {
             TemperaturData tempData = new TemperaturData();
-            tempData.totalTemp();
-            Console.WriteLine($"Total temperatur: {tempData.totalTemp()}");
+            tempData.minTemp();
+            Console.WriteLine($"Total temperatur: {tempData.minTemp()}");
         }
     }
 }
