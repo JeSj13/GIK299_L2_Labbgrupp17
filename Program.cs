@@ -7,7 +7,7 @@
             TemperaturData tempData = new TemperaturData();
             int minTemp = tempData.minTemp();
             tempData.getTempInfo();
-            Console.WriteLine($"Minsta temperatur: {minTemp}");
+            tempData.sortTemp;
             Console.ReadLine();
         }
     }

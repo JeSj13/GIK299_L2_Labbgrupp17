@@ -68,11 +68,25 @@ namespace GIK299_L2_Labbgrupp17
             
             foreach (int value in temp)
             {
-                if (value < max)
+                if (value > max)
                     max = value;
             }
             return max;
 
         }
+
+        public void sortTemp()
+        {
+            Array.Copy(temp, day)
+           string[] day = new string[temp.Length];
+            for (int i = 0; i < day.Length; i++)
+            {
+                day[i] = i;
+            }
+            Array.Sort(day, temp)
+           
+
+        }
+        
     }
 }
