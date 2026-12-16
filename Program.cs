@@ -14,6 +14,9 @@
             tempData.getTempInfo();
             Console.WriteLine($"Minsta temperatur: {minTemp}");
             Console.ReadLine();
+
+            tempData.typvardeTemp();
+            Console.ReadKey();
         }
     }
 }

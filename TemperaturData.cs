@@ -69,7 +69,7 @@ namespace GIK299_L2_Labbgrupp17
 
             if (index >= 0 && index < temp.Length)
             {
-                Console.WriteLine($"{vilkenDag} Den {datum}a maj så var det {temp[index]}°C");
+                Console.WriteLine($"{vilkenDag} Den {datum} maj så var det {temp[index]}°C");
             }
             else
             {
@@ -77,9 +77,60 @@ namespace GIK299_L2_Labbgrupp17
             }
         }
 
-        public int typvardeTemp
+        public void typvardeTemp()
         {
+            int[] antal = new int[temp.Length];
+            int antalTraffar = 0;
+
+            for (int index=0; index < temp.Length; index++)
+            {
+                for (int jamfor = 0; jamfor < temp.Length; jamfor++)
+                {
+                    if (temp[jamfor] == temp[index])
+                    {
+                        antal[index]++;
+                    }
+                }
+
+                if (antal[index] > antalTraffar)
+                {
+                    antalTraffar = antal[index];
+                }
+            }
+
+            if (antalTraffar == 1)
+            {
+                Console.WriteLine("Det finns inget typvärde i temperaturerna.");
+                return;
+            }
+           
+            Console.WriteLine($"Typvärde ({antalTraffar}) gånger:");
+
+            for (int index = 0; index < temp.Length; index++)
+            {
+                if (antal[index] != antalTraffar)
+                {
+                    continue;
+                }
+
+                bool redanUtskriven = false;
+
+                for (int tidigare = 0; tidigare < index; tidigare++)
+                {
+                    if (temp[tidigare] == temp[index])
+                    {
+                        redanUtskriven = true;
+                        break;
+                    }
+                }
+
+                if (!redanUtskriven)
+                {
+                    Console.WriteLine($"  {temp[index]}°C");
+                }
+            }
         }
+
         public int minTemp()
         {
             int min = int.MaxValue;
