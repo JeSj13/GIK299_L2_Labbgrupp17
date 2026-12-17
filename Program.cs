@@ -17,6 +17,9 @@
 
             tempData.typvardeTemp();
             Console.ReadKey();
+
+            tempData.hogaTemperaturer();
+            Console.ReadKey();
         }
     }
 }
