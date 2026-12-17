@@ -157,16 +157,28 @@ namespace GIK299_L2_Labbgrupp17
 
         }
 
-        public void sortTemp()
+        public void sortTemp(bool stigande)
         {
-            Array.Copy(temp, day)
-           string[] day = new string[temp.Length];
+            int[] sortedTemp = new int[temp.Length];
+            Array.Copy(temp, sortedTemp, temp.Length);
+           
+            int[] day = new int[temp.Length];
             for (int i = 0; i < day.Length; i++)
             {
-                day[i] = i;
+                day[i] = i + 1;
             }
-            Array.Sort(day, temp)
-           
+            Array.Sort(sortedTemp, day);
+
+            if (!stigande)
+            {
+                Array.Reverse(sortedTemp);
+                Array.Reverse(day);
+            }
+            
+            for (int i = 0; i < sortedTemp.Length; i++)
+            {
+                Console.WriteLine($"Maj {day[i]}: {sortedTemp[i]}°C");
+            }
 
         }
         

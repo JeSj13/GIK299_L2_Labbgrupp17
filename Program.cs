@@ -4,19 +4,15 @@
     {
         static void Main(string[] args)
         {
-            TemperaturData tempData = new TemperaturData();
-            tempData.totalTemp();
-            Console.WriteLine($"Total temperatur: {tempData.totalTemp()}");
-            tempData.datumTemp();
-            Console.ReadKey();
-
-            int minTemp = tempData.minTemp();
-            tempData.getTempInfo();
-            tempData.sortTemp;
+            TemperaturData data = new TemperaturData();
+            data.getTempInfo();
+            Console.WriteLine("Stigande:");
+            data.sortTemp(true);
+            Console.WriteLine("Fallande:");
+            data.sortTemp(false);
+            Console.WriteLine("Original igen:");
+            data.getTempInfo();
             Console.ReadLine();
-
-            tempData.typvardeTemp();
-            Console.ReadKey();
         }
     }
 }
