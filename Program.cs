@@ -13,6 +13,8 @@
             Console.WriteLine("Original igen:");
             data.getTempInfo();
             Console.ReadLine();
+
+         
         }
     }
 }

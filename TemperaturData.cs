@@ -156,6 +156,25 @@ namespace GIK299_L2_Labbgrupp17
             return max;
 
         }
+        
+        public int medianTempVarde()  //Metoden returnerar temperatur medianvärdet. Fungerar inte just nu då arrayen ej är sorterad.
+        {
+            return temp[15];  //Annars fungerar även temp.Length/2, dock i detta scenario är det alltid index 15 då arrayen alltid har 31 platser.
+        }
+
+        //Skriver ut datum där temperaturen är 26 grader eller mer. 
+        public void hogaTemperaturer()
+        {
+            Console.WriteLine("Lista på datum i maj med temperaturer på 26 grader °C eller mer:");
+
+            for (int index = 0; index < temp.Length; index++)
+            {
+                if (temp[index] >= 26)
+                {
+                    Console.WriteLine($"Maj {index + 1} var det {temp[index]}°C");
+                }
+            }
+        }
 
         public void sortTemp(bool stigande)
         {
