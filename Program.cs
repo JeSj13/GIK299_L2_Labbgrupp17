@@ -4,24 +4,33 @@
     {
         static void Main(string[] args)
         {
+            // Skapar en tom rad och skriver ut en välkomsttext samt en meny med alternativ för användaren att välja mellan.
             Console.WriteLine();
-            Console.Write("Välkommen till temperaturprogrammet! \n\nSkriv in ett alternativ:\n1. Få en lista över all temperaturdata i maj\n2. Få medeltemperatur\n3. Få min-temperatur\n4. Få max-temperatur\n5. Få typvärde\n6. Få median-temperatur\n7. Visa datum där temperaturen är eller överstiger 26°C\n8. Sortera temperaturerna för maj i stigande ordning \n9. Avsluta program\n");
+            Console.Write("Välkommen till temperaturprogrammet! \n\nSkriv in ett alternativ:\n0. Mata in en dag och få temperaturdata för den och de närliggande dagarna\n1. Få en lista över all temperaturdata i maj\n2. Få medeltemperatur\n3. Få min-temperatur\n4. Få max-temperatur\n5. Få typvärde\n6. Få median-temperatur\n7. Skapa en lista på datum i maj med temperaturer för angiven °C eller högre temperaturer(endast heltal):\n8. Sortera temperaturerna för maj i stigande ordning \n9. Avsluta program\n");
 
+            //Läser in användarens val och sparar det i variabeln.
             string val = Console.ReadLine();
 
+            //Skapar ett objekt av klassen TemperaturData för att kunna använda dess metoder samt en bool
             TemperaturData temperaturData = new TemperaturData();
             bool running = true;
-            while(running)
+            //Loopar igenom användarens val och anropar motsvarande metod i TemperaturData klassen. While loopen fortsätter fram till att variabeln running sätts till false.
+            while (running)
             {
+                //Switch satsen kollar användarens val och anropar motsvarande metod i TemperaturData klassen. När "9" matas in så sätts running till false och while loopen samt programmet avslutas.
                 switch (val)
                 {
+                    case "0":
+                        Console.WriteLine();
+                        temperaturData.datumTemp();
+                        break;
                     case "1":
                         Console.WriteLine();
                         temperaturData.getTempInfo();
                         break;
                     case "2":
                         double medelTemp = temperaturData.medelTemp();
-                        Console.WriteLine($"\nMedeltemperaturen i maj är: {medelTemp}°C");
+                        Console.WriteLine($"\nMedeltemperaturen i maj är: {medelTemp:F2}°C");
                         break;
                     case "3":
                         int mintemp = temperaturData.minTemp();
@@ -52,12 +61,12 @@
                         Console.WriteLine("\nProgrammet avslutas.");
                         break;
                     default:
-                        Console.WriteLine("\nOgiltigt val. Vänligen välj ett alternativ mellan 1 och 8.");
+                        Console.WriteLine("\nOgiltigt val. Vänligen välj ett alternativ mellan 0 och 9.");
                         break;
                 }
                 if (running)
                 {
-                    Console.Write("\nSkriv in ett alternativ:\n1. Få en lista över all temperaturdata i maj\n2. Få medeltemperatur\n3. Få min-temperatur\n4. Få max-temperatur\n5. Få typvärde\n6. Få median-temperatur\n7. Visa datum där temperaturen är eller överstiger 26°C\n8. Sortera temperaturerna för maj i stigande ordning\n9. Avsluta program\n");
+                    Console.Write("\nSkriv in ett alternativ:\n0. Mata in en dag och få temperaturdata för den och de närliggande dagarna\n1. Få en lista över all temperaturdata i maj\n2. Få medeltemperatur\n3. Få min-temperatur\n4. Få max-temperatur\n5. Få typvärde\n6. Få median-temperatur\n7. Skapa en lista på datum i maj med temperaturer för angiven °C eller högre temperaturer(endast heltal):\n8. Sortera temperaturerna för maj i stigande ordning\n9. Avsluta program\n");
                     val = Console.ReadLine();
                 }
             }
