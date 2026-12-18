@@ -7,13 +7,13 @@ namespace GIK299_L2_Labbgrupp17
 	internal class TemperaturData
 	{
 		private int[] temp;
-        //Nedan fram till getTempinfo skapar en array med 31 platser som fylls med slumpmässiga temperaturer mellan 14 och 30 grader.
+        //Nedan fram till skrivUtTempInfo skapar en array med 31 platser som fylls med slumpmässiga temperaturer mellan 14 och 30 grader.
         public TemperaturData()
         {
             temp = new int[31];
-            randTempInfo();
+            slumpaTempInfo();
         }
-    private void randTempInfo()
+    private void slumpaTempInfo()
         {
             Random rand = new Random();
             for (int info = 0; info < temp.Length; info++)
@@ -22,8 +22,8 @@ namespace GIK299_L2_Labbgrupp17
             }
         }
 
-        //getTempInfo skriver ut alla temperaturer i arrayen med en loop.
-        public void getTempInfo()
+        //skrivUtTempInfo skriver ut alla temperaturer i arrayen med en loop.
+        public void skrivUtTempInfo()
         {
             for (int info = 0; info < temp.Length; info++)
             {
@@ -31,8 +31,8 @@ namespace GIK299_L2_Labbgrupp17
             }
         }
 
-        //Drar ihop alla temperaturer i arrayen och returnerar summan.
-        public int totalTemp()
+        //Drar ihop alla temperaturer i arrayen och returnerar summan. Behövs för att beräkna medeltemperaturen.
+        public int beraknaTotalTemp()
         {
             int total = 0;
             for (int info = 0; info < temp.Length; info++)
@@ -43,16 +43,16 @@ namespace GIK299_L2_Labbgrupp17
         }
 
         //Beräknar medeltemperaturen genom att ta summan av alla temperaturer och dividera med antalet temperaturer i arrayen.
-        public double medelTemp()
+        public double beraknaMedelTemp()
         {
-            double total = totalTemp();
+            double total = beraknaTotalTemp();
             double medel = total / temp.Length;
             return medel;
         }
 
-        //datumTemp och visaDag tar in ett datum från användaren och skriver ut temperaturen för det datumet samt dagen före och dagen efter.
-        //Specifikt datumTemp beräknar indexet för det datum som användaren anger och skickar det till visaDag som skriver ut temperaturen för det datumet.
-        public void datumTemp()
+        //visaDatumTemp och visaDag tar in ett datum från användaren och skriver ut temperaturen för det datumet samt dagen före och dagen efter.
+        //Specifikt visaDatumTemp beräknar indexet för det datum som användaren anger och skickar det till visaDag som skriver ut temperaturen för det datumet.
+        public void visaDatumTemp()
         {
             int datum;
             Console.Write("Ange ett datum i maj (1-31): ");
@@ -80,8 +80,8 @@ namespace GIK299_L2_Labbgrupp17
             }
         }
 
-        //typvardeTemp beräknar typvärdet för temperaturerna i arrayen. Den räknar hur många gånger varje temperatur förekommer och hittar den temperatur som förekommer flest gånger.
-        public void typvardeTemp()
+        //skrivUtTypvardeTemp beräknar typvärdet för temperaturerna i arrayen. Den räknar hur många gånger varje temperatur förekommer och hittar den temperatur som förekommer flest gånger.
+        public void skrivUtTypvardeTemp()
         {
             //Skapar en array som håller reda på hur många gånger varje temperatur förekommer.
             int[] antal = new int[temp.Length];
@@ -140,8 +140,8 @@ namespace GIK299_L2_Labbgrupp17
             }
         }
 
-        //minTemp beräknar lägsta temperaturen genom att loopa igenom alla temperaturer och hålla reda på det lägsta värdet.
-        public int minTemp()
+        //beraknaMinTemp beräknar lägsta temperaturen genom att loopa igenom alla temperaturer och hålla reda på det lägsta värdet.
+        public int beraknaMinTemp()
         {
             int min = int.MaxValue;
             
@@ -154,8 +154,8 @@ namespace GIK299_L2_Labbgrupp17
 
         }
 
-        //maxTemp gör samma sak som minTemp men letar istället efter det högsta värdet.
-        public int maxTemp()
+        //beraknaMaxTemp gör samma sak som beraknaMinTemp men letar istället efter det högsta värdet.
+        public int beraknaMaxTemp()
         {
             int max = int.MinValue;
             
@@ -168,7 +168,7 @@ namespace GIK299_L2_Labbgrupp17
             return max;
 
         }
-        //Metod för minTemp och maxTemp så att de kan skriva ut alla dagar som de delar samma värde med
+        //Metod för beraknaMinTemp och beraknaMaxTemp så att de kan skriva ut alla dagar som de delar samma värde med
         public void skrivUtDag(int temperaturer)
         {
             for (int info = 0; info < temp.Length; info++)
@@ -183,7 +183,7 @@ namespace GIK299_L2_Labbgrupp17
 
 
         //Ber användaren mata in en temperatur och skriver ut datum där temperaturen är lika med eller högre än den angivna temperaturen.
-        public void hogaTemperaturer()
+        public void skrivHogaTemperaturer()
         {
             //Ber användaren mata in en temperatur och kontrollerar att det är ett heltal.
             Console.WriteLine("Mata in en temperatur (heltal):");
@@ -211,43 +211,43 @@ namespace GIK299_L2_Labbgrupp17
 
         }
 
-        public void sortTemp(bool stigande)
+        public void sorteraTemp(bool stigande)
         {
-            int[] sortedTemp = new int[temp.Length];
-            Array.Copy(temp, sortedTemp, temp.Length);
+            int[] sorteradTemp = new int[temp.Length];
+            Array.Copy(temp, sorteradTemp, temp.Length);
            
             int[] day = new int[temp.Length];
             for (int i = 0; i < day.Length; i++)
             {
                 day[i] = i + 1;
             }
-            Array.Sort(sortedTemp, day);
+            Array.Sort(sorteradTemp, day);
 
             if (!stigande)
             {
-                Array.Reverse(sortedTemp);
+                Array.Reverse(sorteradTemp);
                 Array.Reverse(day);
             }
             
-            for (int i = 0; i < sortedTemp.Length; i++)
+            for (int i = 0; i < sorteradTemp.Length; i++)
             {
-                Console.WriteLine($"Maj {day[i]}: {sortedTemp[i]}°C");
+                Console.WriteLine($"Maj {day[i]}: {sorteradTemp[i]}°C");
             }
            
 
         }
 
-        //medianTempVarde beräknar median temperaturen genom att sortera temperaturerna i stigande ordning och returnera värdet i mitten av arrayen.
-        public int medianTempVarde()
+        //beraknaMedianTempVarde beräknar median temperaturen genom att sortera temperaturerna i stigande ordning och returnera värdet i mitten av arrayen.
+        public int beraknaMedianTempVarde()
         {
             //Skapar en kopia av temp arrayen för att sortera den utan att ändra originalet.
-            int[] sortedTemp = new int[temp.Length];
-            Array.Copy(temp, sortedTemp, temp.Length);
+            int[] sorteradTemp = new int[temp.Length];
+            Array.Copy(temp, sorteradTemp, temp.Length);
 
             //Sorterar den kopierade arrayen i stigande ordning.
-            Array.Sort(sortedTemp);
+            Array.Sort(sorteradTemp);
             //Returnerar median värdet som är det 16:e elementet i den sorterade arrayen (index 15). Fungerar eftersom att arrayen alltid har 31 element, går även att använda sortedTemp.Length / 2 för att hitta median indexet.
-            return sortedTemp[15];
+            return sorteradTemp[15];
         }
 
     }

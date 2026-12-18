@@ -22,39 +22,39 @@
                 {
                     case "0":
                         Console.WriteLine();
-                        temperaturData.datumTemp();
+                        temperaturData.visaDatumTemp();
                         break;
                     case "1":
                         Console.WriteLine();
-                        temperaturData.getTempInfo();
+                        temperaturData.skrivUtTempInfo();
                         break;
                     case "2":
-                        double medelTemp = temperaturData.medelTemp();
+                        double medelTemp = temperaturData.beraknaMedelTemp();
                         Console.WriteLine($"\nMedeltemperaturen i maj är: {medelTemp:F2}°C");
                         break;
                     case "3":
-                        int mintemp = temperaturData.minTemp();
+                        int mintemp = temperaturData.beraknaMinTemp();
                         Console.WriteLine($"\nMin-temperaturen i maj var: {mintemp}°C");
                         break;
                     case "4":
-                        int maxtemp = temperaturData.maxTemp();
+                        int maxtemp = temperaturData.beraknaMaxTemp();
                         Console.WriteLine($"\nMax-temperaturen i maj var: {maxtemp}°C");
                         break;
                     case "5":
                         Console.WriteLine();
-                        temperaturData.typvardeTemp();
+                        temperaturData.skrivUtTypvardeTemp();
                         break;
                     case "6":
-                        int medianTemp = temperaturData.medianTempVarde();
+                        int medianTemp = temperaturData.beraknaMedianTempVarde();
                         Console.WriteLine($"\nMedian-temperaturen i maj är: {medianTemp}°C");
                         break;
                     case "7":
                         Console.WriteLine();
-                        temperaturData.hogaTemperaturer();
+                        temperaturData.skrivHogaTemperaturer();
                         break;
                     case "8":
                         Console.WriteLine();
-                        temperaturData.sortTemp(true);
+                        temperaturData.sorteraTemp(true);
                         break;
                     case "9":
                         running = false;
@@ -64,6 +64,7 @@
                         Console.WriteLine("\nOgiltigt val. Vänligen välj ett alternativ mellan 0 och 9.");
                         break;
                 }
+                // Skriver ut menyn igen om running är true, annars avslutas programmet.
                 if (running)
                 {
                     Console.Write("\nSkriv in ett alternativ:\n0. Mata in en dag och få temperaturdata för den och de närliggande dagarna\n1. Få en lista över all temperaturdata i maj\n2. Få medeltemperatur\n3. Få min-temperatur\n4. Få max-temperatur\n5. Få typvärde\n6. Få median-temperatur\n7. Skapa en lista på datum i maj med temperaturer för angiven °C eller högre temperaturer(endast heltal):\n8. Sortera temperaturerna för maj i stigande ordning\n9. Avsluta program\n");
