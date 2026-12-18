@@ -1,0 +1,8 @@
+I och med att en array har en fast storlek så blir det inte möjligt att helt plötsligt ändra namnet till en ny månad, då olika månader har olika mängd dagar.
+Det mest rimliga sättet att fortsätta då (om man vill använda samma kod) skulle vara att göra ett nytt objekt för varje månad. Som våran kod är just nu är den väldigt oflexibel och går inte direkt att lägga in fler värden då temp är fastställd på 31, så array plats 32 finns helt enkelt inte.
+
+Förmodligen om man vill göra det mer input friendly kan man göra en list<> och leka runt med enum dock är det inget vi har provat i vårat program.
+Om man gör som jag förklarat ovan är tanken då att användaren själv slänger in datum månad och temperatur sen räknar programmen fram dem.
+Med den lösningen undviker man då problem som framkommer exempelvis om det är skott år och februari nu har 29 dagar istället för 28.
+Då krävs det förmodligen flera klasser som sköter separata problem.
+Oklart om det är den perfekta lösningen men möjligtvis något att kika på framöver.
