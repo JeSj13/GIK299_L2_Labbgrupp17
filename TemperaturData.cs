@@ -130,7 +130,7 @@ namespace GIK299_L2_Labbgrupp17
                 }
             }
         }
-
+        // Tar reda på vilken temperatur som är lägst i arrayen
         public int minTemp()
         {
             int min = int.MaxValue;
@@ -143,8 +143,8 @@ namespace GIK299_L2_Labbgrupp17
             return min;
 
         }
-
-        public int maxTemp()
+        // Tar reda på vilken temperatur som är högst i arrayen
+        public void int maxTemp()
         {
             int max = int.MinValue;
             
@@ -152,11 +152,24 @@ namespace GIK299_L2_Labbgrupp17
             {
                 if (value > max)
                     max = value;
+            
             }
             return max;
 
         }
-        
+        //Metod för minTemp och maxTemp så att de kan skriva ut alla dagar som de delar samma värde med
+        public void skrivUtDag(int temperaturer)
+        {
+            for (int info = 0; info < temp.Length; info++)
+            {
+                if (temp[info] == temperaturer)
+                {
+                    Console.WriteLine($"Maj {info + 1}: {temp[info]}°C");
+                }
+            }
+     
+        }
+
 
         //Skriver ut datum där temperaturen är 26 grader eller mer. 
         public void hogaTemperaturer()
