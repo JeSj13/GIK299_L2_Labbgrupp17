@@ -157,10 +157,6 @@ namespace GIK299_L2_Labbgrupp17
 
         }
         
-        public int medianTempVarde()  //Metoden returnerar temperatur medianvärdet. Fungerar inte just nu då arrayen ej är sorterad.
-        {
-            return temp[15];  //Annars fungerar även temp.Length/2, dock i detta scenario är det alltid index 15 då arrayen alltid har 31 platser.
-        }
 
         //Skriver ut datum där temperaturen är 26 grader eller mer. 
         public void hogaTemperaturer()
@@ -198,8 +194,23 @@ namespace GIK299_L2_Labbgrupp17
             {
                 Console.WriteLine($"Maj {day[i]}: {sortedTemp[i]}°C");
             }
+           
 
         }
-        
+
+        public int medianTempVarde()  //Metoden returnerar temperatur medianvärdet. Fungerar inte just nu då arrayen ej är sorterad.
+        {
+            int[] sortedTemp = new int[temp.Length];
+            Array.Copy(temp, sortedTemp, temp.Length);
+           
+            int[] ordning = new int[temp.Length];
+            for (int i = 0; i < ordning.Length; i++)
+            {
+                ordning[i] = i + 1;
+            }
+            Array.Sort(sortedTemp, ordning);
+            return sortedTemp[15];  //Annars fungerar även temp.Length/2, dock i detta scenario är det alltid index 15 då arrayen alltid har 31 platser.
+        }
+
     }
 }
