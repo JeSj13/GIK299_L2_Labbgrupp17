@@ -250,7 +250,7 @@ namespace GIK299_L2_Labbgrupp17
 
             //Sorterar den kopierade arrayen i stigande ordning.
             Array.Sort(sorteradTemp);
-            //Returnerar median värdet som är det 16:e elementet i den sorterade arrayen (index 15). Fungerar eftersom att arrayen alltid har 31 element, går även att använda sortedTemp.Length / 2 för att hitta median indexet.
+            //Returnerar median värdet som är det 16:e elementet i den sorterade arrayen (index 15). Fungerar eftersom att arrayen alltid har 31 element, går även att använda sorteradTemp.Length / 2 för att hitta median indexet.
             return sorteradTemp[15];
         }
 
