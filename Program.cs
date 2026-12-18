@@ -34,11 +34,11 @@
                         break;
                     case "3":
                         int mintemp = temperaturData.minTemp();
-                        Console.WriteLine($"\nMin-temperaturen i maj var: {mintemp}°C");
+                        temperaturData.skrivUtDag(mintemp);
                         break;
                     case "4":
                         int maxtemp = temperaturData.maxTemp();
-                        Console.WriteLine($"\nMax-temperaturen i maj var: {maxtemp}°C");
+                        temperaturData.skrivUtDag(maxtemp);
                         break;
                     case "5":
                         Console.WriteLine();
@@ -64,6 +64,7 @@
                         Console.WriteLine("\nOgiltigt val. Vänligen välj ett alternativ mellan 0 och 9.");
                         break;
                 }
+                // Skriver ut menyn igen om running är true, annars avslutas programmet.
                 if (running)
                 {
                     Console.Write("\nSkriv in ett alternativ:\n0. Mata in en dag och få temperaturdata för den och de närliggande dagarna\n1. Få en lista över all temperaturdata i maj\n2. Få medeltemperatur\n3. Få min-temperatur\n4. Få max-temperatur\n5. Få typvärde\n6. Få median-temperatur\n7. Skapa en lista på datum i maj med temperaturer för angiven °C eller högre temperaturer(endast heltal):\n8. Sortera temperaturerna för maj i stigande ordning\n9. Avsluta program\n");
