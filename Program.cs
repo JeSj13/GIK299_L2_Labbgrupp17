@@ -34,11 +34,11 @@
                         break;
                     case "3":
                         int mintemp = temperaturData.beraknaMinTemp();
-                        Console.WriteLine($"\nMin-temperaturen i maj var: {mintemp}°C");
+                        temperaturData.skrivUtDag(mintemp);
                         break;
                     case "4":
                         int maxtemp = temperaturData.beraknaMaxTemp();
-                        Console.WriteLine($"\nMax-temperaturen i maj var: {maxtemp}°C");
+                        temperaturData.skrivUtDag(maxtemp);
                         break;
                     case "5":
                         Console.WriteLine();

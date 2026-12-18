@@ -13,7 +13,9 @@ namespace GIK299_L2_Labbgrupp17
             temp = new int[31];
             slumpaTempInfo();
         }
-    private void slumpaTempInfo()
+        // Vi valde att köra slumpade tal för kunna köra olika temperaturer hela tiden för att få ett hållbart program.
+        // Det är inte hållbart för oss att skriva in varje värde i arrayen varje gång vi vill ha nya värden eller skapa en ny array.
+        private void slumpaTempInfo()
         {
             Random rand = new Random();
             for (int info = 0; info < temp.Length; info++)
@@ -175,6 +177,7 @@ namespace GIK299_L2_Labbgrupp17
             {
                 if (temp[info] == temperaturer)
                 {
+                    Console.WriteLine();
                     Console.WriteLine($"Maj {info + 1}: {temp[info]}°C");
                 }
             }
@@ -210,25 +213,26 @@ namespace GIK299_L2_Labbgrupp17
             }
 
         }
-
+        // Sorterar en arraykopia stigande eller fallande baserad på om bool är true eller false
         public void sorteraTemp(bool stigande)
         {
             int[] sorteradTemp = new int[temp.Length];
             Array.Copy(temp, sorteradTemp, temp.Length);
            
             int[] day = new int[temp.Length];
-            for (int i = 0; i < day.Length; i++)
+            for (int i = 0; i < day.Length; i++) //skapar en ny array för specifikt dagarna då det behövs varas separat då sort flyttar bara på värden inte index platser.
             {
                 day[i] = i + 1;
             }
             Array.Sort(sorteradTemp, day);
 
             if (!stigande)
+            // Om stigande är false reversar den arrayerna, detta gör inget för tillfället då den inte används i UX. Finns att lägga till vid behov.
             {
                 Array.Reverse(sorteradTemp);
                 Array.Reverse(day);
             }
-            
+            // Skriver ut allt som sorterats
             for (int i = 0; i < sorteradTemp.Length; i++)
             {
                 Console.WriteLine($"Maj {day[i]}: {sorteradTemp[i]}°C");
